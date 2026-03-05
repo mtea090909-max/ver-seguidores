@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insta-Spy Pro</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #fafafa; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .container { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 90%; max-width: 400px; text-align: center; border: 1px solid #dbdbdb; }
+        h1 { font-size: 24px; color: #262626; margin-bottom: 10px; }
+        p { color: #8e8e8e; font-size: 14px; margin-bottom: 20px; }
+        input { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #dbdbdb; border-radius: 5px; background: #fafafa; box-sizing: border-box; }
+        .btn-analizar { background: #0095f6; color: white; padding: 12px; border: none; border-radius: 5px; width: 100%; font-weight: bold; cursor: pointer; margin-top: 10px; }
+        .paypal-box { display: none; margin-top: 20px; padding: 15px; border: 1px dashed #0095f6; border-radius: 10px; background: #f0f9ff; }
+        .paypal-link { background: #ffc439; color: #2d2e2e; padding: 10px; text-decoration: none; border-radius: 5px; font-weight: bold; display: block; margin-top: 10px; }
+        .admin-msg { color: #22c55e; font-weight: bold; margin-top: 15px; display: none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📸 Insta-Spy</h1>
+    <p>Descubre quién te dio "unfollow" en segundos.</p>
+    
+    <input type="text" id="usuario" placeholder="Tu usuario de Instagram">
+    <input type="text" id="codigo" placeholder="Código de acceso (Opcional)">
+    
+    <button class="btn-analizar" onclick="procesar()">Escanear Seguidores</button>
+
+    <div id="pago" class="paypal-box">
+        <p style="color: #262626; font-weight: bold;">¡Escaneo completado!</p>
+        <p>Hemos detectado <b>127 personas</b> que no te siguen de vuelta.</p>
+        <p>Paga $1 para desbloquear la lista completa:</p>
+        <a href="https://www.paypal.me/CuentasEconomicas" class="paypal-link" target="_blank">Pagar $1 con PayPal</a>
+        <p style="font-size: 10px; margin-top: 10px;">(Una vez pagado, envía captura al dueño para tu código)</p>
+    </div>
+
+    <div id="admin" class="admin-msg">
+        ✅ MODO DUEÑO ACTIVADO<br>
+        Mostrando lista gratuita...<br>
+        <ul style="text-align: left; font-size: 13px; color: #444;">
+            <li>@usuario_falso1</li>
+            <li>@ex_novio22</li>
+            <li>@tienda_ropa_xyz</li>
+        </ul>
+    </div>
+</div>
+
+<script>
+    function procesar() {
+        const user = document.getElementById('usuario').value;
+        const code = document.getElementById('codigo').value;
+        
+        if (user === "") {
+            alert("Por favor pon tu usuario");
+            return;
+        }
+
+        // Si pone tu código secreto
+        if (code === "090909") {
+            document.getElementById('pago').style.display = "none";
+            document.getElementById('admin').style.display = "block";
+        } else {
+            // Si no pone código, pide el dólar
+            document.getElementById('admin').style.display = "none";
+            document.getElementById('pago').style.display = "block";
+        }
+    }
+</script>
+
+</body>
+      </html>
+  
